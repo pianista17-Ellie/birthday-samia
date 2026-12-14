@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A surprise for Samia ✨</title>
+  <!-- Fuentes caligráficas para español, inglés y árabe poético -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: #fff;
+      font-family: 'Caveat', cursive;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Fondo de estrellas */
+    #stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Botón de audio superior derecho */
+    .audio-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      font-size: 18px;
+      display: none; /* Aparece después del Play inicial */
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 100;
+      backdrop-filter: blur(5px);
+      transition: transform 0.2s;
+    }
+    .audio-btn:active { transform: scale(0.9); }
+
+    /* =========================================
+       PANTALLA 0: BOTÓN PLAY INICIAL
+       ========================================= */
+    #intro-screen {
+      z-index: 20;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 182, 193, 0.15);
+      border: 1.5px solid rgba(255, 210, 220, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 25px rgba(255, 182, 193, 0.35);
+      animation: heartbeat 2.2s infinite ease-in-out;
+      margin-bottom: 16px;
+    }
+
+    /* Triángulo de Play centrado ópticamente */
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 18px solid #fff0f5;
+      margin-left: 4px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px rgba(255, 182, 193, 0.3);
+      }
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 32px rgba(255, 182, 193, 0.65);
+      }
+    }
+
+    .intro-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 240, 245, 0.85);
+      animation: fadePulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes fadePulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* =========================================
+       PANTALLA 1: EL REGALO Y MARIPOSA
+       ========================================= */
+    #gift-screen {
+      display: none;
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #gift-screen.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 20px auto;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .gift-part {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(255, 182, 193, 0.4));
+    }
+
+    /* Caja y cuerpo de la mariposa (fijos) */
+    .gift-base {
+      clip-path: polygon(0% 42%, 49% 42%, 49% 12%, 54% 12%, 54% 42%, 100% 42%, 100% 100%, 0% 100%);
+    }
+
+    /* Ala izquierda */
+    .wing-left {
+      clip-path: polygon(0% 0%, 50.5% 0%, 50.5% 44.5%, 0% 44.5%);
+      transform-origin: 50.5% 30%;
+      animation: flapLeft 1.4s ease-in-out infinite;
+    }
+
+    /* Ala derecha */
+    .wing-right {
+      clip-path: polygon(52.5% 0%, 100% 0%, 100% 44.5%, 52.5% 44.5%);
+      transform-origin: 52.5% 30%;
+      animation: flapRight 1.4s ease-in-out infinite;
+    }
+
+    @keyframes flapLeft {
+      0%, 100% { transform: perspective(500px) rotateY(0deg); }
+      50% { transform: perspective(500px) rotateY(52deg); }
+    }
+
+    @keyframes flapRight {
+      0%, 100% { transform: perspective(500px) rotateY(0deg); }
+      50% { transform: perspective(500px) rotateY(-52deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      font-weight: normal;
+      color: #ffffff;
+      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.4);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: #e0e6ed;
+      margin-bottom: 10px;
+    }
+
+    .tap-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      color: #ffd166;
+      letter-spacing: 1px;
+      animation: fadePulse 1.6s infinite;
+    }
+
+    /* =========================================
+       PANTALLA 2: CARTA CON ESCRITURA ANIMADA
+       ========================================= */
+    #letter-screen {
+      display: none;
+      z-index: 10;
+      width: 90%;
+      max-width: 480px;
+      background: rgba(15, 18, 28, 0.86);
+      border: 1px solid rgba(255, 215, 180, 0.25);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 182, 193, 0.15);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 1s ease, transform 1s ease;
+      margin: 30px 0;
+    }
+
+    #letter-screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .arabic-poem {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      font-size: 1.52rem;
+      line-height: 2.3;
+      color: #f8f1e5;
+      text-shadow: 0 2px 10px rgba(255, 220, 180, 0.25);
+      margin-bottom: 22px;
+    }
+
+    /* Animación caligráfica línea por línea (ideal para letras árabes conectadas) */
+    .poem-line {
+      display: block;
+      margin-bottom: 10px;
+      opacity: 0;
+      clip-path: inset(0 0 0 100%);
+      transform: translateY(8px);
+      transition: clip-path 1.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .poem-line.write-in {
+      opacity: 1;
+      clip-path: inset(0 0 0 0%);
+      transform: translateY(0);
+    }
+
+    .divider {
+      width: 0%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.6), transparent);
+      margin: 22px auto;
+      transition: width 1.5s ease;
+    }
+
+    .divider.expand {
+      width: 65%;
+    }
+
+    .spanish-dedication {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #ffb5c5;
+      margin-top: 10px;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .spanish-dedication.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Elementos flotantes que caen */
+    .falling-item {
+      position: fixed;
+      top: -10%;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0px);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(25px);
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-25px);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cielo estrellado -->
+  <div id="stars-container"></div>
+
+  <!-- Músicas: music1 (al dar Play) y music2 (al abrir el regalo) -->
+  <audio id="bg-music-1" loop preload="auto">
+    <source src="music1.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="bg-music-2" loop preload="auto">
+    <source src="music2.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Botón de control de sonido -->
+  <button class="audio-btn" id="audio-toggle" title="Sound">🔊</button>
+
+  <!-- PANTALLA 0: Botón Play inicial -->
+  <div id="intro-screen" onclick="startExperience()">
+    <div class="play-circle">
+      <div class="play-triangle"></div>
+    </div>
+    <p class="intro-hint">Tap to open</p>
+  </div>
+
+  <!-- PANTALLA 1: El Regalo con Mariposa Animada -->
+  <div id="gift-screen" onclick="openSurprise()">
+    <div class="gift-wrapper">
+      <img src="regalo.png" alt="Caja" class="gift-part gift-base">
+      <img src="regalo.png" alt="Ala izquierda" class="gift-part wing-left">
+      <img src="regalo.png" alt="Ala derecha" class="gift-part wing-right">
+    </div>
