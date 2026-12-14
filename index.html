@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>A Special Surprise Awaits... ✨</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>A Special Surprise Awaits...</title>
+  <script>
+    (function() {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://googleapis.com';
+      document.head.appendChild(l);
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -34,7 +39,7 @@
     }
     .ptri { width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff0f5; margin-left: 4px; }
     @keyframes beat { 0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255,182,193,.3); } 50% { transform: scale(1.12); box-shadow: 0 0 32px rgba(255,182,193,.65); } }
-    .hint { font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 300; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,240,245,.85); }
+    .hint { font-family: 'Quicksand', sans-serif; font-size: .85rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,240,245,.85); }
 
     /* Pantalla 1: Regalo + Mariposas sin recuadro + Tipografías solicitadas */
     #gift { display: none; z-index: 10; text-align: center; padding: 20px; cursor: pointer; opacity: 0; transform: scale(.95); transition: opacity .9s, transform .9s; }
@@ -64,10 +69,10 @@
     @keyframes mfl { 0% { transform: scale(2.1) scaleX(1); } 100% { transform: scale(2.1) scaleX(.35); } }
     @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), -165px) scale(1.1) rotate(var(--rot)); } }
 
-    /* Tipografías exactas de la pantalla inicial */
-    .title { font-family: 'Great Vibes', cursive; font-size: 3.3rem; font-weight: 400; line-height: 1.15; color: #fff; text-shadow: 0 2px 18px rgba(255,255,255,.45); margin-bottom: 8px; opacity: 0; transform: translateY(16px); }
-    .sub { font-family: 'Caveat', cursive; font-size: 1.55rem; color: #e6ecf5; margin-bottom: 10px; opacity: 0; transform: translateY(12px); }
-    .tap { font-family: 'Quicksand', sans-serif; font-size: .92rem; font-weight: 600; color: #ffd166; letter-spacing: .5px; opacity: 0; transform: translateY(10px); }
+    /* Tipografías exactas solicitadas */
+    .title { font-family: 'Great Vibes', cursive; font-size: 3.35rem; font-weight: 400; line-height: 1.15; color: #fff; text-shadow: 0 2px 18px rgba(255,255,255,.45); margin-bottom: 8px; opacity: 0; transform: translateY(16px); }
+    .sub { font-family: 'Caveat', cursive; font-size: 1.65rem; font-weight: 500; color: #e6ecf5; margin-bottom: 10px; opacity: 0; transform: translateY(12px); }
+    .tap { font-family: 'Quicksand', sans-serif; font-size: .95rem; font-weight: 600; color: #ffd166; letter-spacing: .5px; opacity: 0; transform: translateY(10px); }
     #gift.vis .title { animation: tIn 1s ease .25s forwards; }
     #gift.vis .sub { animation: tIn 1s ease .65s forwards; }
     #gift.vis .tap { animation: tIn 1s ease 1.05s forwards, pTap 1.6s infinite 2.1s; }
@@ -75,7 +80,7 @@
     @keyframes pTap { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 
     /* =========================================
-       PANTALLA 2: CARTA PAPELERÍA VINTAGE MARFIL
+       PANTALLA 2: CARTA MARFIL (SIN BUCLE, SOLO ESCRITURA LENTA)
        ========================================= */
     #letter {
       display: none; z-index: 10; width: 92%; max-width: 480px;
@@ -92,46 +97,43 @@
       opacity: 0;
       transform: scaleY(0.15) translateY(20px);
       transform-origin: center center;
-      transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #letter.vis { opacity: 1; transform: scaleY(1) translateY(0); }
 
-    /* Flores delicadas en las esquinas */
     .corner { position: absolute; font-size: 1.15rem; opacity: 0.75; pointer-events: none; filter: sepia(0.2); }
     .c-tl { top: 10px; left: 12px; }
     .c-tr { top: 10px; right: 12px; transform: scaleX(-1); }
     .c-bl { bottom: 10px; left: 12px; transform: scaleY(-1); }
     .c-br { bottom: 10px; right: 12px; transform: scale(-1); }
 
-    /* Título superior en Great Vibes rosa pastel sin emoji */
     .card-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.65rem;
+      font-size: 2.8rem;
       font-weight: 400;
       color: #d97b93;
       text-shadow: 0 1px 2px rgba(217, 123, 147, 0.2);
       margin-bottom: 6px;
       opacity: 0;
-      transition: opacity 1.2s ease;
+      transition: opacity 1.4s ease;
     }
     .card-title.show { opacity: 1; }
 
-    /* Separador floral debajo del título */
     .floral-div {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       margin: 0 auto 20px; width: 75%;
-      opacity: 0; transition: opacity 1.2s ease;
+      opacity: 0; transition: opacity 1.4s ease;
     }
     .floral-div.show { opacity: 1; }
     .floral-div span.fline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #dfa3b2, transparent); }
     .floral-div span.ficon { font-size: 0.95rem; color: #d97b93; }
 
-    /* Poema árabe intacto sobre papel crema */
+    /* Escritura lenta línea por línea una sola vez */
     .poem {
       font-family: 'Amiri', serif;
       direction: rtl;
-      font-size: 1.26rem;
-      line-height: 2.05;
+      font-size: 1.28rem;
+      line-height: 2.1;
       color: #3d2c2e;
       margin-bottom: 8px;
     }
@@ -139,22 +141,9 @@
     .line {
       display: block; margin-bottom: 4px;
       opacity: 0; clip-path: inset(0 0 0 100%); transform: translateY(5px);
-      transition: clip-path 1.3s ease, opacity 0.9s ease, transform 0.9s ease;
+      transition: clip-path 1.8s ease, opacity 1.2s ease, transform 1.2s ease;
     }
     .line.wr { opacity: 1; clip-path: inset(0 0 0 0%); transform: translateY(0); }
-
-    /* Paso único y suave de mariposas y pétalos (sin bucle infinito) */
-    .once-float {
-      position: fixed; top: -8%; z-index: 25; pointer-events: none; user-select: none;
-      animation: singleSweep var(--dur) ease-in-out forwards;
-    }
-    @keyframes singleSweep {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.9; }
-      50% { transform: translate(var(--sway), 52vh) rotate(140deg); opacity: 0.85; }
-      85% { opacity: 0.6; }
-      100% { transform: translate(calc(var(--sway) * -0.6), 108vh) rotate(260deg); opacity: 0; }
-    }
   </style>
 </head>
 <body>
@@ -312,24 +301,6 @@
       }, 700);
     }
 
-    function singlePetalSweep() {
-      const items = ['🦋', '🌸', '🌷', '🦋', '🌸'];
-      for (let k = 0; k < 10; k++) {
-        setTimeout(() => {
-          const el = document.createElement('div');
-          el.className = 'once-float';
-          el.textContent = items[k % items.length];
-          el.style.left = (8 + Math.random() * 82) + 'vw';
-          el.style.fontSize = (18 + Math.random() * 8) + 'px';
-          const dur = (5.5 + Math.random() * 2.5) + 's';
-          el.style.setProperty('--dur', dur);
-          el.style.setProperty('--sway', (Math.random() * 70 - 35) + 'px');
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 8500);
-        }, k * 450);
-      }
-    }
-
     function openSurp() {
       if (opened) return;
       opened = true;
@@ -357,19 +328,13 @@
         setTimeout(() => {
           document.getElementById('ctitle').classList.add('show');
           document.getElementById('fdiv').classList.add('show');
-        }, 850);
+        }, 900);
 
-        // 3. Poema se revela progresivamente línea por línea
+        // 3. Escritura lenta línea por línea una sola vez (luego queda estático)
         const ls = document.querySelectorAll('.line');
         ls.forEach((el, idx) => {
-          setTimeout(() => el.classList.add('wr'), 1600 + idx * 800);
+          setTimeout(() => el.classList.add('wr'), 1800 + idx * 1150);
         });
-
-        // 4. Paso único de mariposas y pétalos (luego queda estático)
-        setTimeout(() => {
-          singlePetalSweep();
-        }, 1200);
-
       }, 700);
     }
   </script>
