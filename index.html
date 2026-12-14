@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>A Special Surprise for Samia ✨</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -14,15 +12,11 @@
     .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) infinite ease-in-out}
     @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
     .audio-btn{position:fixed;top:20px;right:20px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;display:none;justify-content:center;align-items:center;cursor:pointer;z-index:100;backdrop-filter:blur(5px)}
-    
-    /* Pantalla 0: Play inicial */
     #intro{z-index:20;text-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .8s,transform .8s}
     .play-circle{width:68px;height:68px;border-radius:50%;background:rgba(255,182,193,.15);border:1.5px solid rgba(255,210,220,.7);display:flex;justify-content:center;align-items:center;animation:beat 2.2s infinite ease-in-out;margin-bottom:16px}
     .play-tri{width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid #fff0f5;margin-left:4px}
     @keyframes beat{0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(255,182,193,.3)}50%{transform:scale(1.12);box-shadow:0 0 32px rgba(255,182,193,.65)}}
     .hint{font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,240,245,.85)}
-
-    /* Pantalla 1: Regalo + Mariposas brotando + Letras de referencia */
     #gift{display:none;z-index:10;text-align:center;padding:20px;cursor:pointer;opacity:0;transform:scale(.95);transition:opacity .9s,transform .9s}
     #gift.vis{opacity:1;transform:scale(1)}
     .g-wrap{position:relative;width:220px;height:220px;margin:0 auto 18px;animation:float 3s ease-in-out infinite}
@@ -33,18 +27,10 @@
     @keyframes flapL{0%,100%{transform:perspective(500px) rotateY(0deg)}50%{transform:perspective(500px) rotateY(52deg)}}
     @keyframes flapR{0%,100%{transform:perspective(500px) rotateY(0deg)}50%{transform:perspective(500px) rotateY(-52deg)}}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-    /* Maripositas chiquitas brotando hacia arriba */
     .mini-bfly{position:absolute;left:50%;top:22%;width:20px;height:20px;pointer-events:none;z-index:15;animation:riseUp 3.2s ease-out forwards}
     .mini-bfly img{width:100%;height:100%;object-fit:contain;clip-path:polygon(15% 0%,85% 0%,85% 44%,15% 44%);transform:scale(2.1);transform-origin:top center;filter:drop-shadow(0 0 6px rgba(255,215,150,.9));animation:miniFlutter .32s infinite alternate ease-in-out}
     @keyframes miniFlutter{0%{transform:scale(2.1) scaleX(1)}100%{transform:scale(2.1) scaleX(.35)}}
-    @keyframes riseUp{
-      0%{opacity:0;transform:translate(-50%,0) scale(.5)}
-      20%{opacity:1}
-      100%{opacity:0;transform:translate(calc(-50% + var(--tx)),-165px) scale(1.1) rotate(var(--rot))}
-    }
-
-    /* Animaciones de entrada de letras en inglés */
+    @keyframes riseUp{0%{opacity:0;transform:translate(-50%,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),-165px) scale(1.1) rotate(var(--rot))}}
     .title{font-family:'Alex Brush',cursive;font-size:3.25rem;font-weight:400;line-height:1.15;color:#fff;text-shadow:0 2px 18px rgba(255,255,255,.45);margin-bottom:8px;opacity:0;transform:translateY(16px)}
     .sub{font-family:'Caveat',cursive;font-size:1.5rem;color:#e6ecf5;margin-bottom:10px;opacity:0;transform:translateY(12px)}
     .tap{font-family:'Montserrat',sans-serif;font-size:.82rem;color:#ffd166;letter-spacing:.8px;opacity:0;transform:translateY(10px)}
@@ -53,8 +39,6 @@
     #gift.vis .tap{animation:textEnter 1s ease 1.05s forwards,pulseTap 1.6s infinite 2.1s}
     @keyframes textEnter{to{opacity:1;transform:translateY(0)}}
     @keyframes pulseTap{0%,100%{opacity:.65}50%{opacity:1}}
-
-    /* Pantalla 2: Carta con poema en árabe */
     #letter{display:none;z-index:10;width:92%;max-width:490px;background:rgba(13,18,32,.88);border:1px solid rgba(255,215,180,.28);border-radius:24px;padding:30px 20px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.78);backdrop-filter:blur(10px);opacity:0;transform:translateY(25px);transition:opacity 1s,transform 1s;margin:25px 0}
     #letter.vis{opacity:1;transform:translateY(0)}
     .poem{font-family:'Amiri',serif;direction:rtl;font-size:1.28rem;line-height:2.05;color:#f8f1e5;margin-bottom:16px}
@@ -65,8 +49,6 @@
     .div.exp{width:68%}
     .ded{font-family:'Alex Brush',cursive;font-size:2.4rem;color:#ffb5c5;text-shadow:0 0 15px rgba(255,181,197,.35);opacity:0;transform:scale(.92);transition:opacity 1.4s,transform 1.4s}
     .ded.show{opacity:1;transform:scale(1)}
-
-    /* Lluvia mágica al abrir carta */
     .fall{position:fixed;top:-10%;z-index:5;pointer-events:none;user-select:none;animation:fall linear forwards}
     @keyframes fall{0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:1}50%{transform:translateY(50vh) rotate(180deg) translateX(25px)}100%{transform:translateY(110vh) rotate(360deg) translateX(-25px);opacity:.2}}
   </style>
@@ -77,13 +59,11 @@
   <audio id="m2" loop preload="auto"><source src="music2.mp3" type="audio/mpeg"></audio>
   <button class="audio-btn" id="abtn">🔊</button>
 
-  <!-- Pantalla 0 -->
   <div id="intro" onclick="startExp()">
     <div class="play-circle"><div class="play-tri"></div></div>
     <p class="hint">Tap to open</p>
   </div>
 
-  <!-- Pantalla 1 -->
   <div id="gift" onclick="openSurp()">
     <div class="g-wrap" id="gwrap">
       <img src="regalo.png" class="g-part g-base" alt="">
@@ -95,7 +75,6 @@
     <p class="tap">👆 Tap the gift</p>
   </div>
 
-  <!-- Pantalla 2 -->
   <div id="letter">
     <div class="poem">
       <span class="line" id="l1">حين أحاول أن أكتب عنكِ، تضيع مني الحروف،</span>
@@ -122,13 +101,12 @@
 
   <script>
     const sc=document.getElementById('stars');
-    for(let i=0;i<95;i++){
+    for(let i=0;i<90;i++){
       const s=document.createElement('div');s.className='star';
       const sz=Math.random()*2.5+1;s.style.width=sz+'px';s.style.height=sz+'px';
       s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
       s.style.setProperty('--d',(Math.random()*3+2)+'s');sc.appendChild(s);
     }
-
     const m1=document.getElementById('m1'),m2=document.getElementById('m2'),abtn=document.getElementById('abtn');
     let cur=m1,playing=false,opened=false,fInt=null,bflyInt=null;
 
@@ -141,3 +119,19 @@
           if(aud.volume+step<1)aud.volume+=step;
           else{aud.volume=1;clearInterval(fInt)}
         },100);
+      }).catch(()=>{});
+    }
+
+    abtn.onclick=(e)=>{
+      e.stopPropagation();
+      if(playing){cur.pause();abtn.textContent='🔇';playing=false}
+      else{cur.volume=1;cur.play();abtn.textContent='🔊';playing=true}
+    };
+
+    function spawnMiniButterflies(){
+      const wrap=document.getElementById('gwrap');
+      bflyInt=setInterval(()=>{
+        if(opened)return;
+        const b=document.createElement('div');
+        b.className='mini-bfly';
+        b.innerHTML='<img src="regalo.png" alt="">';
