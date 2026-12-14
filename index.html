@@ -6,69 +6,93 @@
   <title>A Special Surprise for Samia ✨</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{background:radial-gradient(ellipse at bottom,#162447 0%,#090d16 100%);min-height:100vh;color:#fff;font-family:'Caveat',cursive;overflow-x:hidden;display:flex;justify-content:center;align-items:center;position:relative}
-    #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-    .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) infinite ease-in-out}
-    @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-    .audio-btn{position:fixed;top:20px;right:20px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:18px;display:none;justify-content:center;align-items:center;cursor:pointer;z-index:100;backdrop-filter:blur(5px)}
-    #intro{z-index:20;text-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .8s,transform .8s}
-    .play-circle{width:68px;height:68px;border-radius:50%;background:rgba(255,182,193,.15);border:1.5px solid rgba(255,210,220,.7);display:flex;justify-content:center;align-items:center;animation:beat 2.2s infinite ease-in-out;margin-bottom:16px}
-    .play-tri{width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid #fff0f5;margin-left:4px}
-    @keyframes beat{0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(255,182,193,.3)}50%{transform:scale(1.12);box-shadow:0 0 32px rgba(255,182,193,.65)}}
-    .hint{font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,240,245,.85)}
-    #gift{display:none;z-index:10;text-align:center;padding:20px;cursor:pointer;opacity:0;transform:scale(.95);transition:opacity .9s,transform .9s}
-    #gift.vis{opacity:1;transform:scale(1)}
-    .g-wrap{position:relative;width:220px;height:220px;margin:0 auto 18px;animation:float 3s ease-in-out infinite}
-    .g-part{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,182,193,.4))}
-    .g-base{clip-path:polygon(0% 42%,49% 42%,49% 12%,54% 12%,54% 42%,100% 42%,100% 100%,0% 100%)}
-    .w-left{clip-path:polygon(0% 0%,50.5% 0%,50.5% 44.5%,0% 44.5%);transform-origin:50.5% 30%;animation:flapL 1.4s ease-in-out infinite}
-    .w-right{clip-path:polygon(52.5% 0%,100% 0%,100% 44.5%,52.5% 44.5%);transform-origin:52.5% 30%;animation:flapR 1.4s ease-in-out infinite}
-    @keyframes flapL{0%,100%{transform:perspective(500px) rotateY(0deg)}50%{transform:perspective(500px) rotateY(52deg)}}
-    @keyframes flapR{0%,100%{transform:perspective(500px) rotateY(0deg)}50%{transform:perspective(500px) rotateY(-52deg)}}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-    .mini-bfly{position:absolute;left:50%;top:22%;width:20px;height:20px;pointer-events:none;z-index:15;animation:riseUp 3.2s ease-out forwards}
-    .mini-bfly img{width:100%;height:100%;object-fit:contain;clip-path:polygon(15% 0%,85% 0%,85% 44%,15% 44%);transform:scale(2.1);transform-origin:top center;filter:drop-shadow(0 0 6px rgba(255,215,150,.9));animation:miniFlutter .32s infinite alternate ease-in-out}
-    @keyframes miniFlutter{0%{transform:scale(2.1) scaleX(1)}100%{transform:scale(2.1) scaleX(.35)}}
-    @keyframes riseUp{0%{opacity:0;transform:translate(-50%,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),-165px) scale(1.1) rotate(var(--rot))}}
-    .title{font-family:'Alex Brush',cursive;font-size:3.25rem;font-weight:400;line-height:1.15;color:#fff;text-shadow:0 2px 18px rgba(255,255,255,.45);margin-bottom:8px;opacity:0;transform:translateY(16px)}
-    .sub{font-family:'Caveat',cursive;font-size:1.5rem;color:#e6ecf5;margin-bottom:10px;opacity:0;transform:translateY(12px)}
-    .tap{font-family:'Montserrat',sans-serif;font-size:.82rem;color:#ffd166;letter-spacing:.8px;opacity:0;transform:translateY(10px)}
-    #gift.vis .title{animation:textEnter 1s ease .25s forwards}
-    #gift.vis .sub{animation:textEnter 1s ease .65s forwards}
-    #gift.vis .tap{animation:textEnter 1s ease 1.05s forwards,pulseTap 1.6s infinite 2.1s}
-    @keyframes textEnter{to{opacity:1;transform:translateY(0)}}
-    @keyframes pulseTap{0%,100%{opacity:.65}50%{opacity:1}}
-    #letter{display:none;z-index:10;width:92%;max-width:490px;background:rgba(13,18,32,.88);border:1px solid rgba(255,215,180,.28);border-radius:24px;padding:30px 20px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.78);backdrop-filter:blur(10px);opacity:0;transform:translateY(25px);transition:opacity 1s,transform 1s;margin:25px 0}
-    #letter.vis{opacity:1;transform:translateY(0)}
-    .poem{font-family:'Amiri',serif;direction:rtl;font-size:1.28rem;line-height:2.05;color:#f8f1e5;margin-bottom:16px}
-    .stanza-gap{height:10px}
-    .line{display:block;margin-bottom:4px;opacity:0;clip-path:inset(0 0 0 100%);transform:translateY(6px);transition:clip-path 1.5s ease,opacity 1s,transform 1s}
-    .line.write{opacity:1;clip-path:inset(0 0 0 0%);transform:translateY(0)}
-    .div{width:0%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,209,102,.65),transparent);margin:16px auto;transition:width 1.5s}
-    .div.exp{width:68%}
-    .ded{font-family:'Alex Brush',cursive;font-size:2.4rem;color:#ffb5c5;text-shadow:0 0 15px rgba(255,181,197,.35);opacity:0;transform:scale(.92);transition:opacity 1.4s,transform 1.4s}
-    .ded.show{opacity:1;transform:scale(1)}
-    .fall{position:fixed;top:-10%;z-index:5;pointer-events:none;user-select:none;animation:fall linear forwards}
-    @keyframes fall{0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:1}50%{transform:translateY(50vh) rotate(180deg) translateX(25px)}100%{transform:translateY(110vh) rotate(360deg) translateX(-25px);opacity:.2}}
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(ellipse at bottom, #162447 0%, #090d16 100%);
+      min-height: 100vh; color: #fff; font-family: 'Caveat', cursive;
+      overflow-x: hidden; display: flex; justify-content: center; align-items: center; position: relative;
+    }
+    #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star { position: absolute; background: #fff; border-radius: 50%; animation: tw var(--d) infinite ease-in-out; }
+    @keyframes tw { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
+    
+    .abtn {
+      position: fixed; top: 20px; right: 20px; width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: 18px; display: none; justify-content: center; align-items: center;
+      cursor: pointer; z-index: 100; backdrop-filter: blur(5px);
+    }
+
+    #intro { z-index: 20; text-align: center; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: opacity .8s, transform .8s; }
+    .pcirc {
+      width: 68px; height: 68px; border-radius: 50%; background: rgba(255,182,193,.15);
+      border: 1.5px solid rgba(255,210,220,.7); display: flex; justify-content: center; align-items: center;
+      animation: beat 2.2s infinite ease-in-out; margin-bottom: 16px;
+    }
+    .ptri { width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid #fff0f5; margin-left: 4px; }
+    @keyframes beat { 0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255,182,193,.3); } 50% { transform: scale(1.12); box-shadow: 0 0 32px rgba(255,182,193,.65); } }
+    .hint { font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 300; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,240,245,.85); }
+
+    #gift { display: none; z-index: 10; text-align: center; padding: 20px; cursor: pointer; opacity: 0; transform: scale(.95); transition: opacity .9s, transform .9s; }
+    #gift.vis { opacity: 1; transform: scale(1); }
+    .gwrap { position: relative; width: 220px; height: 220px; margin: 0 auto 18px; animation: flt 3s ease-in-out infinite; }
+    .gp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 18px rgba(255,182,193,.4)); }
+    .gb { clip-path: polygon(0% 42%, 49% 42%, 49% 12%, 54% 12%, 54% 42%, 100% 42%, 100% 100%, 0% 100%); }
+    .wl { clip-path: polygon(0% 0%, 50.5% 0%, 50.5% 44.5%, 0% 44.5%); transform-origin: 50.5% 30%; animation: flL 1.4s ease-in-out infinite; }
+    .wr { clip-path: polygon(52.5% 0%, 100% 0%, 100% 44.5%, 52.5% 44.5%); transform-origin: 52.5% 30%; animation: flR 1.4s ease-in-out infinite; }
+    @keyframes flL { 0%, 100% { transform: perspective(500px) rotateY(0); } 50% { transform: perspective(500px) rotateY(52deg); } }
+    @keyframes flR { 0%, 100% { transform: perspective(500px) rotateY(0); } 50% { transform: perspective(500px) rotateY(-52deg); } }
+    @keyframes flt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .mbf { position: absolute; left: 50%; top: 22%; width: 20px; height: 20px; pointer-events: none; z-index: 15; animation: rise 3.2s ease-out forwards; }
+    .mbf img { width: 100%; height: 100%; object-fit: contain; clip-path: polygon(15% 0%, 85% 0%, 85% 44%, 15% 44%); transform: scale(2.1); transform-origin: top center; filter: drop-shadow(0 0 6px rgba(255,215,150,.9)); animation: mfl .32s infinite alternate ease-in-out; }
+    @keyframes mfl { 0% { transform: scale(2.1) scaleX(1); } 100% { transform: scale(2.1) scaleX(.35); } }
+    @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), -165px) scale(1.1) rotate(var(--rot)); } }
+
+    .title { font-family: 'Alex Brush', cursive; font-size: 3.25rem; font-weight: 400; line-height: 1.15; color: #fff; text-shadow: 0 2px 18px rgba(255,255,255,.45); margin-bottom: 8px; opacity: 0; transform: translateY(16px); }
+    .sub { font-family: 'Caveat', cursive; font-size: 1.5rem; color: #e6ecf5; margin-bottom: 10px; opacity: 0; transform: translateY(12px); }
+    .tap { font-family: 'Montserrat', sans-serif; font-size: .82rem; color: #ffd166; letter-spacing: .8px; opacity: 0; transform: translateY(10px); }
+    #gift.vis .title { animation: tIn 1s ease .25s forwards; }
+    #gift.vis .sub { animation: tIn 1s ease .65s forwards; }
+    #gift.vis .tap { animation: tIn 1s ease 1.05s forwards, pTap 1.6s infinite 2.1s; }
+    @keyframes tIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes pTap { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+
+    #letter {
+      display: none; z-index: 10; width: 92%; max-width: 490px; background: rgba(13,18,32,.88);
+      border: 1px solid rgba(255,215,180,.28); border-radius: 24px; padding: 30px 20px;
+      text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,.78); backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(25px); transition: opacity 1s, transform 1s; margin: 25px 0;
+    }
+    #letter.vis { opacity: 1; transform: translateY(0); }
+    .poem { font-family: 'Amiri', serif; direction: rtl; font-size: 1.28rem; line-height: 2.05; color: #f8f1e5; margin-bottom: 16px; }
+    .gap { height: 10px; }
+    .line { display: block; margin-bottom: 4px; opacity: 0; clip-path: inset(0 0 0 100%); transform: translateY(6px); transition: clip-path 1.5s ease, opacity 1s, transform 1s; }
+    .line.wr { opacity: 1; clip-path: inset(0 0 0 0%); transform: translateY(0); }
+    .div { width: 0%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,209,102,.65), transparent); margin: 16px auto; transition: width 1.5s; }
+    .div.exp { width: 68%; }
+    .ded { font-family: 'Alex Brush', cursive; font-size: 2.4rem; color: #ffb5c5; text-shadow: 0 0 15px rgba(255,181,197,.35); opacity: 0; transform: scale(.92); transition: opacity 1.4s, transform 1.4s; }
+    .ded.show { opacity: 1; transform: scale(1); }
+    .fall { position: fixed; top: -10%; z-index: 5; pointer-events: none; user-select: none; animation: fall linear forwards; }
+    @keyframes fall { 0% { transform: translateY(0) rotate(0) translateX(0); opacity: 1; } 50% { transform: translateY(50vh) rotate(180deg) translateX(25px); } 100% { transform: translateY(110vh) rotate(360deg) translateX(-25px); opacity: .2; } }
   </style>
 </head>
 <body>
   <div id="stars"></div>
   <audio id="m1" loop preload="auto"><source src="music1.mp3" type="audio/mpeg"></audio>
   <audio id="m2" loop preload="auto"><source src="music2.mp3" type="audio/mpeg"></audio>
-  <button class="audio-btn" id="abtn">🔊</button>
+  <button class="abtn" id="abtn">🔊</button>
 
   <div id="intro" onclick="startExp()">
-    <div class="play-circle"><div class="play-tri"></div></div>
+    <div class="pcirc"><div class="ptri"></div></div>
     <p class="hint">Tap to open</p>
   </div>
 
   <div id="gift" onclick="openSurp()">
-    <div class="g-wrap" id="gwrap">
-      <img src="regalo.png" class="g-part g-base" alt="">
-      <img src="regalo.png" class="g-part w-left" alt="">
-      <img src="regalo.png" class="g-part w-right" alt="">
+    <div class="gwrap" id="gwrap">
+      <img src="regalo.png" class="gp gb" alt="">
+      <img src="regalo.png" class="gp wl" alt="">
+      <img src="regalo.png" class="gp wr" alt="">
     </div>
     <h1 class="title">A Special Surprise for Samia...</h1>
     <p class="sub">Click to unwrap your surprise... ✨</p>
@@ -76,62 +100,164 @@
   </div>
 
   <div id="letter">
-    <div class="poem">
-      <span class="line" id="l1">حين أحاول أن أكتب عنكِ، تضيع مني الحروف،</span>
-      <span class="line" id="l2">وكأن الكلمات تخجل من وصف جمال روحكِ.</span>
-      <span class="line" id="l3">فبعض الأشخاص لا تكفيهم القصائد،</span>
-      <span class="line" id="l4">ولا تستطيع اللغة أن تمنحهم حقّهم من الكلام.</span>
-      <div class="stanza-gap"></div>
-      <span class="line" id="l5">يا سامية،</span>
-      <span class="line" id="l6">أتمنى أن تظلّ الضحكة رفيقة أيامكِ،</span>
-      <span class="line" id="l7">وأن تزهر أحلامكِ مهما طال انتظارها،</span>
-      <span class="line" id="l8">وأن تحمل لكِ الحياة من الفرح أكثر مما تتمنّين.</span>
-      <div class="stanza-gap"></div>
-      <span class="line" id="l9">فأنتِ من الأشخاص الذين يجعلون العالم ألطف،</span>
-      <span class="line" id="l10">ومن الصداقات التي تستحق أن نحمد الحياة عليها.</span>
-      <div class="stanza-gap"></div>
-      <span class="line" id="l11">وفي يوم ميلادكِ،</span>
-      <span class="line" id="l12">لا أتمنى لكِ عامًا سعيدًا فحسب،</span>
-      <span class="line" id="l13">بل أتمنى لكِ عمرًا مليئًا بالأيام التي تجعلكِ تقولين:</span>
-      <span class="line" id="l14">ما أجمل أن أكون هنا، وما أجمل هذه الحياة!</span>
-    </div>
+    <div class="poem" id="pbox"></div>
     <div class="div" id="pdiv"></div>
     <p class="ded" id="fded">Happy Birthday, Samia ✨</p>
   </div>
-
   <script>
-    const sc=document.getElementById('stars');
-    for(let i=0;i<90;i++){
-      const s=document.createElement('div');s.className='star';
-      const sz=Math.random()*2.5+1;s.style.width=sz+'px';s.style.height=sz+'px';
-      s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
-      s.style.setProperty('--d',(Math.random()*3+2)+'s');sc.appendChild(s);
-    }
-    const m1=document.getElementById('m1'),m2=document.getElementById('m2'),abtn=document.getElementById('abtn');
-    let cur=m1,playing=false,opened=false,fInt=null,bflyInt=null;
+    const verses = [
+      "حين أحاول أن أكتب عنكِ، تضيع مني الحروف،",
+      "وكأن الكلمات تخجل من وصف جمال روحكِ.",
+      "فبعض الأشخاص لا تكفيهم القصائد،",
+      "ولا تستطيع اللغة أن تمنحهم حقّهم من الكلام.",
+      "",
+      "يا سامية،",
+      "أتمنى أن تظلّ الضحكة رفيقة أيامكِ،",
+      "وأن تزهر أحلامكِ مهما طال انتظارها،",
+      "وأن تحمل لكِ الحياة من الفرح أكثر مما تتمنّين.",
+      "",
+      "فأنتِ من الأشخاص الذين يجعلون العالم ألطف،",
+      "ومن الصداقات التي تستحق أن نحمد الحياة عليها.",
+      "",
+      "وفي يوم ميلادكِ،",
+      "لا أتمنى لكِ عامًا سعيدًا فحسب،",
+      "بل أتمنى لكِ عمرًا مليئًا بالأيام التي تجعلكِ تقولين:",
+      "ما أجمل أن أكون هنا، وما أجمل هذه الحياة!"
+    ];
 
-    function fadeIn(aud,ms){
-      clearInterval(fInt);aud.volume=0;
-      aud.play().then(()=>{
-        playing=true;abtn.textContent='🔊';
-        const step=1/(ms/100);
-        fInt=setInterval(()=>{
-          if(aud.volume+step<1)aud.volume+=step;
-          else{aud.volume=1;clearInterval(fInt)}
-        },100);
-      }).catch(()=>{});
+    const pbox = document.getElementById('pbox');
+    const sc = document.getElementById('stars');
+
+    verses.forEach(v => {
+      if (!v) {
+        const g = document.createElement('div');
+        g.className = 'gap';
+        pbox.appendChild(g);
+      } else {
+        const s = document.createElement('span');
+        s.className = 'line';
+        s.textContent = v;
+        pbox.appendChild(s);
+      }
+    });
+
+    for (let i = 0; i < 90; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2.5 + 1;
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+      sc.appendChild(s);
     }
 
-    abtn.onclick=(e)=>{
+    const m1 = document.getElementById('m1');
+    const m2 = document.getElementById('m2');
+    const abtn = document.getElementById('abtn');
+    let cur = m1, playing = false, opened = false, fInt = null, bInt = null;
+
+    function fadeIn(a, ms) {
+      clearInterval(fInt);
+      a.volume = 0;
+      a.play().then(() => {
+        playing = true;
+        abtn.textContent = '🔊';
+        const st = 1 / (ms / 100);
+        fInt = setInterval(() => {
+          if (a.volume + st < 1) {
+            a.volume += st;
+          } else {
+            a.volume = 1;
+            clearInterval(fInt);
+          }
+        }, 100);
+      }).catch(() => {});
+    }
+
+    abtn.onclick = e => {
       e.stopPropagation();
-      if(playing){cur.pause();abtn.textContent='🔇';playing=false}
-      else{cur.volume=1;cur.play();abtn.textContent='🔊';playing=true}
+      if (playing) {
+        cur.pause();
+        abtn.textContent = '🔇';
+        playing = false;
+      } else {
+        cur.volume = 1;
+        cur.play();
+        abtn.textContent = '🔊';
+        playing = true;
+      }
     };
 
-    function spawnMiniButterflies(){
-      const wrap=document.getElementById('gwrap');
-      bflyInt=setInterval(()=>{
-        if(opened)return;
-        const b=document.createElement('div');
-        b.className='mini-bfly';
-        b.innerHTML='<img src="regalo.png" alt="">';
+    function startExp() {
+      fadeIn(m1, 3000);
+      abtn.style.display = 'flex';
+      const i = document.getElementById('intro');
+      const g = document.getElementById('gift');
+      i.style.opacity = '0';
+      i.style.transform = 'scale(.85)';
+
+      setTimeout(() => {
+        i.style.display = 'none';
+        g.style.display = 'block';
+        setTimeout(() => {
+          g.classList.add('vis');
+          bInt = setInterval(() => {
+            if (opened) return;
+            const b = document.createElement('div');
+            b.className = 'mbf';
+            const im = document.createElement('img');
+            im.src = 'regalo.png';
+            b.appendChild(im);
+            b.style.setProperty('--tx', (Math.random() * 150 - 75) + 'px');
+            b.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
+            document.getElementById('gwrap').appendChild(b);
+            setTimeout(() => b.remove(), 3200);
+          }, 650);
+        }, 50);
+      }, 700);
+    }
+
+    function openSurp() {
+      if (opened) return;
+      opened = true;
+      clearInterval(bInt);
+      m1.pause();
+      m1.currentTime = 0;
+      cur = m2;
+      fadeIn(m2, 3500);
+
+      const g = document.getElementById('gift');
+      const l = document.getElementById('letter');
+      g.style.opacity = '0';
+      g.style.transform = 'scale(.9)';
+
+      setTimeout(() => {
+        g.style.display = 'none';
+        l.style.display = 'block';
+        setTimeout(() => {
+          l.classList.add('vis');
+          const ls = document.querySelectorAll('.line');
+          ls.forEach((el, idx) => setTimeout(() => el.classList.add('wr'), 450 + idx * 950));
+          setTimeout(() => document.getElementById('pdiv').classList.add('exp'), 450 + ls.length * 950);
+          setTimeout(() => document.getElementById('fded').classList.add('show'), 1050 + ls.length * 950);
+        }, 50);
+
+        const it = ['🍂', '🍁', '💖', '❤️', '🎀', '🌹', '🌸', '🌺', '🦋'];
+        setInterval(() => {
+          const el = document.createElement('div');
+          el.className = 'fall';
+          el.textContent = it[Math.floor(Math.random() * it.length)];
+          el.style.left = Math.random() * 95 + 'vw';
+          el.style.fontSize = (Math.random() * 14 + 18) + 'px';
+          const d = Math.random() * 4 + 4;
+          el.style.animationDuration = d + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), d * 1000);
+        }, 300);
+      }, 700);
+    }
+  </script>
+</body>
+</html>
