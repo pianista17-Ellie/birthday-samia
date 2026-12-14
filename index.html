@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>A Surprise for My Dear Samia ✨</title>
+  <title>Surprise for my dear Samia</title>
   <script>
     (function() {
       var l = document.createElement('link');
@@ -32,7 +32,6 @@
       cursor: pointer; z-index: 100; backdrop-filter: blur(5px);
     }
 
-    /* Pantalla 0: Play inicial */
     #intro { z-index: 20; text-align: center; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: opacity .8s, transform .8s; }
     .pcirc {
       width: 68px; height: 68px; border-radius: 50%; background: rgba(255,182,193,.15);
@@ -43,7 +42,6 @@
     @keyframes beat { 0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255,182,193,.3); } 50% { transform: scale(1.12); box-shadow: 0 0 32px rgba(255,182,193,.65); } }
     .hint { font-family: 'Quicksand', sans-serif; font-size: .85rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,240,245,.85); }
 
-    /* Pantalla 1: Regalo + Mariposas sin recuadro */
     #gift { display: none; z-index: 10; text-align: center; padding: 20px; cursor: pointer; opacity: 0; transform: scale(.95); transition: opacity .9s, transform .9s; }
     #gift.vis { opacity: 1; transform: scale(1); }
     .gwrap { position: relative; width: 220px; height: 220px; margin: 0 auto 18px; animation: flt 3s ease-in-out infinite; }
@@ -79,7 +77,6 @@
     @keyframes tIn { to { opacity: 1; transform: translateY(0); } }
     @keyframes pTap { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
 
-    /* Pantalla 2: Carta marfil con escritura lenta única y leve latido lento */
     #letter {
       display: none; z-index: 10; width: 92%; max-width: 480px;
       background: linear-gradient(145deg, #fdfbf7 0%, #f7efe2 100%);
@@ -147,14 +144,10 @@
       margin-bottom: 8px;
     }
     .gap { height: 12px; }
-        .line {
+    .line {
       display: block;
       margin-bottom: 6px;
-      opacity: 0;
-      transition: opacity 1.4s ease;
-    }
-    .line.wr {
-      opacity: 1;
+      min-height: 1.6em;
     }
   </style>
 </head>
@@ -164,25 +157,22 @@
   <audio id="m2" loop preload="auto"><source src="music2.mp3" type="audio/mpeg"></audio>
   <button class="abtn" id="abtn">🔊</button>
 
-  <!-- Pantalla 0: Play inicial -->
   <div id="intro" onclick="startExp()">
     <div class="pcirc"><div class="ptri"></div></div>
     <p class="hint">Tap to open</p>
   </div>
 
-  <!-- Pantalla 1: Regalo -->
   <div id="gift" onclick="openSurp()">
     <div class="gwrap" id="gwrap">
       <img src="regalo.png" class="gp gb" alt="">
       <img src="regalo.png" class="gp wl" alt="">
       <img src="regalo.png" class="gp wr" alt="">
     </div>
-    <h1 class="title">Surprise for my dear Samia...</h1>
+    <h1 class="title">Surprise for my dear Samia</h1>
     <p class="sub">Click to unwrap your surprise...</p>
     <p class="tap">👆 Tap the gift!</p>
   </div>
 
-  <!-- Pantalla 2: Carta de papel crema vintage -->
   <div id="letter">
     <span class="corner c-tl">🌸</span>
     <span class="corner c-tr">🌸</span>
@@ -230,7 +220,7 @@
       } else {
         const s = document.createElement('span');
         s.className = 'line';
-        s.textContent = v;
+        s.dataset.txt = v;
         pbox.appendChild(s);
       }
     });
@@ -331,25 +321,34 @@
         g.style.display = 'none';
         l.style.display = 'block';
 
-        // 1. Papel se despliega suavemente
         setTimeout(() => {
           l.classList.add('vis');
         }, 60);
 
-        // 2. Título "Happy Birthday, Samia" y separador floral hacen fade-in
         setTimeout(() => {
           document.getElementById('ctitle').classList.add('show');
           document.getElementById('fdiv').classList.add('show');
         }, 900);
 
-        // 3. Escritura lenta línea por línea una sola vez
         const ls = document.querySelectorAll('.line');
-        ls.forEach((el, idx) => {
-          setTimeout(() => el.classList.add('wr'), 1800 + idx * 1150);
-        });
+        let li = 0, ci = 0;
+        function typePoem() {
+          if (li >= ls.length) return;
+          const full = ls[li].dataset.txt;
+          if (ci < full.length) {
+            ls[li].textContent += full[ci++];
+            setTimeout(typePoem, 45);
+          } else {
+            li++;
+            ci = 0;
+            setTimeout(typePoem, 320);
+          }
+        }
+        setTimeout(typePoem, 1500);
       }, 700);
     }
-        document.addEventListener('visibilitychange', () => {
+
+    document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         m1.pause();
         m2.pause();
